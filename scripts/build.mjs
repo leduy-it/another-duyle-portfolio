@@ -33,7 +33,7 @@ const pages = {
   projects: [
     "/projects",
     "Four systems, drawn out.",
-    "A context pipeline traced in seven stages, multilingual document OCR, and two concepts: an agent research assistant and an edtech platform.",
+    "A context pipeline traced in seven stages, multilingual document OCR, an agent research assistant and an edtech learning platform.",
   ],
   writing: [
     "/writing",
