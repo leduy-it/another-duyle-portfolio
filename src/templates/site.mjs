@@ -8,10 +8,10 @@ export const escape = (value) =>
   );
 const links = [
   ["/", "Home"],
-  ["/about", "About"],
-  ["/experience", "Experience"],
   ["/projects", "Projects"],
+  ["/experience", "Experience"],
   ["/writing", "Writing"],
+  ["/about", "About"],
   ["/life", "Life"],
   ["/contact", "Contact"],
 ];

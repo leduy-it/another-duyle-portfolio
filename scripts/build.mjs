@@ -28,12 +28,12 @@ const pages = {
   experience: [
     "/experience",
     "Experience",
-    "Building AI systems across product and research — GrowtricsAI, GMO-Z.com RUNSYSTEM and SmartPay.",
+    "From fraud detection at SmartPay JSC and multilingual OCR at GMO-Z.com RUNSYSTEM to agents for students at GrowtricsAI.",
   ],
   projects: [
     "/projects",
-    "Three systems, drawn out.",
-    "Agent workflows, edtech systems and multilingual document OCR.",
+    "Four systems, drawn out.",
+    "A context pipeline traced in seven stages, multilingual document OCR, and two concepts: an agent research assistant and an edtech platform.",
   ],
   writing: [
     "/writing",
