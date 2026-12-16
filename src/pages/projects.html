@@ -4,7 +4,7 @@
       <p class="mono mute">&gt; Projects / index</p>
       <h1 class="giant split" style="margin-top: 28px">
         <span data-w=""
-          ><span class="w"><span>Three</span></span>
+          ><span class="w"><span>Four</span></span>
           <span class="w"><span>systems,</span></span></span
         ><br /><span class="mute" data-w=""
           ><span class="w"><span>drawn</span></span>
@@ -13,15 +13,35 @@
       </h1>
       <div class="row">
         <p class="lede">
-          Areas I build in. Each entry opens into a full case-study layout with
-          its diagram.
+          One workflow traced stage by stage, plus three areas I build in. Each
+          entry has its diagram below.
         </p>
-        <p class="mono mute">03 entries</p>
+        <p class="mono mute">04 entries</p>
       </div>
       <ul class="idx" style="margin-top: 64px">
         <li>
+          <a href="#context"
+            ><span class="mono mute">01 · Context pipeline</span
+            ><span class="t">Messy input → LLM-ready context</span
+            ><span class="mute"
+              >Raw text, documents and photos in; clean, structured context out.
+              Walked through in seven stages.</span
+            ><span>↓</span></a
+          >
+        </li>
+        <li>
+          <a href="#ocr"
+            ><span class="mono mute">02 · OCR</span
+            ><span class="t">Multilingual Document OCR</span
+            ><span class="mute"
+              >The area of my work at GMO-Z.com RUNSYSTEM: reading documents
+              across scripts and layouts.</span
+            ><span>↓</span></a
+          >
+        </li>
+        <li>
           <a href="#agents"
-            ><span class="mono mute">01 · Agents</span
+            ><span class="mono mute">03 · Agents</span
             ><span class="t">Agent Research Assistant</span
             ><span class="mute"
               >A research assistant concept powered by LLM agents, designed for
@@ -31,7 +51,7 @@
         </li>
         <li>
           <a href="#edtech"
-            ><span class="mono mute">02 · Edtech</span
+            ><span class="mono mute">04 · Edtech</span
             ><span class="t">EdTech Learning Platform</span
             ><span class="mute"
               >Tools for personalised learning experiences with AI-driven
@@ -39,189 +59,476 @@
             ><span>↓</span></a
           >
         </li>
-        <li>
-          <a href="#ocr"
-            ><span class="mono mute">03 · OCR</span
-            ><span class="t">Multilingual Document OCR</span
-            ><span class="mute"
-              >The area of my work at GMO-Z.com RUNSYSTEM: reading documents
-              across scripts and layouts.</span
-            ><span>↓</span></a
-          >
-        </li>
       </ul>
     </div>
   </section>
-  <article class="case dark" id="agents">
+  <article class="case dark" id="context">
     <div class="num" data-par=".12" aria-hidden="true">01</div>
     <div class="wrap">
       <div class="meta-row mono" style="border: 0">
-        <span class="tag">Agents / Concept</span
-        ><span class="mute">Case 01 of 03</span>
+        <span class="tag">Agents / Context pipeline</span
+        ><span class="mute">Case 01 of 04</span>
       </div>
       <h3 class="h1 split" style="margin-top: 32px">
         <span data-w=""
-          ><span class="w"><span>Agent</span></span>
-          <span class="w"><span>Research</span></span>
-          <span class="w"><span>Assistant</span></span></span
+          ><span class="w"><span>Messy</span></span>
+          <span class="w"><span>input</span></span>
+          <span class="w"><span>→</span></span></span
+        ><br /><span data-w=""
+          ><span class="w"><span>LLM-ready</span></span>
+          <span class="w"><span>context</span></span></span
         >
       </h3>
       <p class="lede rv" style="margin-top: 28px">
-        A research assistant concept powered by LLM agents, designed for deeper,
-        structured exploration.
+        Raw text, documents and photos in; clean, structured context out — so an
+        agent retrieves the right passage or figure and answers from it, with
+        sources.
       </p>
-      <div class="diagram rv">
+      <div class="diagram rv draw">
         <svg
           viewBox="-10 0 1020 200"
           role="img"
-          aria-label="Diagram: plan to gather to read to summarise"
+          aria-label="Diagram: ingest to clean and crop to structure to embed to retrieve and respond"
         >
-          <rect class="n" x="10.0" y="70" width="200.0" height="56"></rect>
+          <rect class="n" x="10.0" y="70" width="150.0" height="56"></rect>
           <rect class="s" x="10.0" y="70" width="6" height="56"></rect>
           <text x="26.0" y="62">01</text>
-          <text x="26.0" y="103">PLAN</text>
+          <text x="26.0" y="103">INGEST</text>
           <path
             class="es flow"
             stroke-dasharray="6 8"
-            d="M210.0 98 H260.0"
+            d="M160.0 98 H210.0"
           ></path>
-          <rect class="n" x="260.0" y="70" width="200.0" height="56"></rect>
-          <rect class="s" x="260.0" y="70" width="6" height="56"></rect>
-          <text x="276.0" y="62">02</text>
-          <text x="276.0" y="103">GATHER</text>
+          <rect class="n" x="210.0" y="70" width="150.0" height="56"></rect>
+          <rect class="s" x="210.0" y="70" width="6" height="56"></rect>
+          <text x="226.0" y="62">02</text>
+          <text x="226.0" y="103">CLEAN · CROP</text>
           <path
             class="es flow"
             stroke-dasharray="6 8"
-            d="M460.0 98 H510.0"
+            d="M360.0 98 H410.0"
           ></path>
-          <rect class="n" x="510.0" y="70" width="200.0" height="56"></rect>
-          <rect class="s" x="510.0" y="70" width="6" height="56"></rect>
-          <text x="526.0" y="62">03</text>
-          <text x="526.0" y="103">READ</text>
+          <rect class="n" x="410.0" y="70" width="150.0" height="56"></rect>
+          <rect class="s" x="410.0" y="70" width="6" height="56"></rect>
+          <text x="426.0" y="62">03</text>
+          <text x="426.0" y="103">STRUCTURE</text>
           <path
             class="es flow"
             stroke-dasharray="6 8"
-            d="M710.0 98 H760.0"
+            d="M560.0 98 H610.0"
           ></path>
-          <rect class="n" x="760.0" y="70" width="200.0" height="56"></rect>
-          <rect class="s" x="760.0" y="70" width="6" height="56"></rect>
-          <text x="776.0" y="62">04</text>
-          <text x="776.0" y="103">SUMMARISE</text>
-          <path class="e" d="M860.0 126 V170 H110.0 V126"></path>
-          <text x="300.0" y="190">↺ HUMAN REVIEW — EVERY STEP INSPECTABLE</text>
-          <text x="10" y="20" class="mute">FIG.01 — AGENT PATHWAY</text>
+          <rect class="n" x="610.0" y="70" width="150.0" height="56"></rect>
+          <rect class="s" x="610.0" y="70" width="6" height="56"></rect>
+          <text x="626.0" y="62">04</text>
+          <text x="626.0" y="103">EMBED</text>
+          <path
+            class="es flow"
+            stroke-dasharray="6 8"
+            d="M760.0 98 H810.0"
+          ></path>
+          <rect class="n" x="810.0" y="70" width="150.0" height="56"></rect>
+          <rect class="s" x="810.0" y="70" width="6" height="56"></rect>
+          <text x="826.0" y="62">05</text>
+          <text x="826.0" y="103">RETRIEVE</text>
+          <path class="e" d="M885.0 126 V170 H85.0 V126"></path>
+          <text x="290.0" y="190">↺ AGENT ANSWERS WITH RETRIEVED CONTEXT</text>
+          <text x="10" y="20" class="mute">CASE 01 — RAW → CONTEXT</text>
         </svg>
       </div>
       <div class="case-meta rv">
         <div>
           <p class="mono mute">Problem space</p>
           <p>
-            Research questions usually need many sources, steps and checks —
-            more than a single prompt can hold.
+            Real inputs are messy: PDFs, scans, screenshots, notes and photos
+            with noise, mixed layouts and no structure an LLM can lean on.
           </p>
         </div>
         <div>
           <p class="mono mute">Approach</p>
           <p>
-            Break the task into agent steps — plan, gather, read, summarise —
-            keeping each step inspectable.
+            Parse and clean text, crop and describe visual regions, organise
+            everything into structured chunks, embed them, then retrieve only
+            what a question needs.
           </p>
         </div>
         <div>
           <p class="mono mute">Focus areas</p>
-          <p>Tool use, structured outputs and keeping a human in the loop.</p>
+          <p>
+            Multimodal parsing, structure an agent understands, semantic
+            retrieval and grounded answers.
+          </p>
         </div>
       </div>
+      <p class="rv" style="margin-top: 40px; position: relative">
+        <a href="#pipeline" class="link"
+          >Walk through the full workflow <span>↓</span></a
+        >
+      </p>
     </div>
   </article>
-  <article class="case" id="edtech">
+  <section
+    class="sec pipe"
+    id="pipeline"
+    aria-labelledby="pl-h"
+    style="border-top: 1px solid var(--line)"
+  >
+    <div class="wrap">
+      <div class="meta-row mono" style="border: 0">
+        <span class="sig">&gt; Deep dive — the full workflow</span
+        ><a href="#context" class="link">Back to Case 01 <span>↑</span></a>
+      </div>
+      <h2 id="pl-h" class="h1" style="margin-top: 32px">
+        From messy input<br /><span class="mute">to grounded answers.</span>
+      </h2>
+      <p class="lede rv" style="margin-top: 28px">
+        Most of the quality in an agent&#x27;s answer is decided before the
+        model ever runs. This is how I approach turning unstructured, multimodal
+        material into context an LLM can use — seven stages, each with an output
+        you can inspect.
+      </p>
+      <nav class="pipe-toc mono rv" aria-label="Workflow stages">
+        <a href="#stage-01">01 Ingest</a
+        ><a href="#stage-02">02 Parse &amp; clean text</a
+        ><a href="#stage-03">03 Crop &amp; read images</a
+        ><a href="#stage-04">04 Structure</a><a href="#stage-05">05 Embed</a
+        ><a href="#stage-06">06 Connect the agent</a
+        ><a href="#stage-07">07 Retrieve &amp; respond</a>
+      </nav>
+      <p class="pipe-trace mono rv">
+        <span class="sig">Traced example</span> One phone photo of a physics
+        textbook page — p.42, body text, a printed trajectory diagram, a margin
+        note and a coffee ring — followed through all seven stages to one
+        student question.
+      </p>
+      <ol class="pipe-list">
+        <span class="pipe-rail" aria-hidden="true"><i></i></span>
+        <li id="stage-01" class="pipe-step rv">
+          <div class="pipe-n" aria-hidden="true">01</div>
+          <div>
+            <p class="mono sig">Ingest</p>
+            <h3 class="h3">Take input as it really arrives.</h3>
+            <p class="mute">
+              PDFs, scans, screenshots and phone photos arrive in different
+              formats and quality. Each item is typed, split into pages and
+              given a source record, so every later chunk can point back to
+              where it came from.
+            </p>
+            <dl class="pipe-io mono">
+              <div>
+                <dt class="mute">in</dt>
+                <dd>files · text · images</dd>
+              </div>
+              <div>
+                <dt class="mute">out</dt>
+                <dd>typed items + source ids</dd>
+              </div>
+              <div>
+                <dt class="mute">uses</dt>
+                <dd>
+                  format detection · page &amp; frame splitting · source
+                  metadata
+                </dd>
+              </div>
+            </dl>
+          </div>
+          <figure class="pipe-ex mono">
+            <figcaption class="mute">p.42 at stage 01</figcaption>
+            <div class="ex-a">
+              <span class="ex-l">before</span
+              ><code>IMG_2231.jpg · 3024×4032</code
+              ><code>tilted · shadow · coffee ring</code
+              ><code>no text layer</code>
+            </div>
+            <div class="ex-b">
+              <span class="ex-l">after</span><code>src: phys-ch3 · p.42</code
+              ><code>type: photo / textbook page</code
+              ><code>rotated 4° · deskewed</code>
+            </div>
+          </figure>
+        </li>
+        <li id="stage-02" class="pipe-step rv">
+          <div class="pipe-n" aria-hidden="true">02</div>
+          <div>
+            <p class="mono sig">Parse &amp; clean text</p>
+            <h3 class="h3">Strip the noise, keep the meaning.</h3>
+            <p class="mute">
+              Text is read (OCR where there is no text layer), then normalised:
+              hyphenated lines rejoined, running headers and page numbers
+              dropped, equations and lists kept as structure rather than
+              flattened prose.
+            </p>
+            <dl class="pipe-io mono">
+              <div>
+                <dt class="mute">in</dt>
+                <dd>raw text · OCR output</dd>
+              </div>
+              <div>
+                <dt class="mute">out</dt>
+                <dd>clean, sectioned text</dd>
+              </div>
+              <div>
+                <dt class="mute">uses</dt>
+                <dd>
+                  OCR for photos &amp; scans · de-duplication · layout-aware
+                  cleanup
+                </dd>
+              </div>
+            </dl>
+          </div>
+          <figure class="pipe-ex mono">
+            <figcaption class="mute">p.42 at stage 02</figcaption>
+            <div class="ex-a">
+              <span class="ex-l">before</span><code>CHAPTER 3 · MOTION 42</code
+              ><code>At the top of its path the ver-</code
+              ><code>tical velocity v_y = 0 . (see Fig</code>
+            </div>
+            <div class="ex-b">
+              <span class="ex-l">after</span><code>§3.4 Projectile motion</code
+              ><code>At the top of its path, vertical</code
+              ><code>velocity v_y = 0 (see Fig. 3.2).</code>
+            </div>
+          </figure>
+        </li>
+        <li id="stage-03" class="pipe-step rv">
+          <div class="pipe-n" aria-hidden="true">03</div>
+          <div>
+            <p class="mono sig">Crop &amp; read images</p>
+            <h3 class="h3">Find the part of the image that matters.</h3>
+            <p class="mute">
+              The page is segmented into regions — body text, figure,
+              handwriting. The diagram is cropped tight to its bounds, then
+              described and labelled so an agent knows what it shows and which
+              paragraph cites it.
+            </p>
+            <dl class="pipe-io mono">
+              <div>
+                <dt class="mute">in</dt>
+                <dd>page photo</dd>
+              </div>
+              <div>
+                <dt class="mute">out</dt>
+                <dd>cropped regions + descriptions</dd>
+              </div>
+              <div>
+                <dt class="mute">uses</dt>
+                <dd>
+                  region detection · smart cropping · captions &amp; labels
+                </dd>
+              </div>
+            </dl>
+          </div>
+          <figure class="pipe-ex mono">
+            <figcaption class="mute">p.42 at stage 03</figcaption>
+            <div class="ex-a">
+              <span class="ex-l">before</span><code>whole page · 1 image</code
+              ><code>diagram + margin scribble</code
+              ><code>+ shadow, all mixed</code>
+            </div>
+            <div class="ex-b">
+              <span class="ex-l">after</span><code>fig-3.2 · crop 612×388</code
+              ><code>“parabola; v_x constant,</code
+              ><code> v_y → 0 at apex”</code>
+            </div>
+          </figure>
+        </li>
+        <li id="stage-04" class="pipe-step rv">
+          <div class="pipe-n" aria-hidden="true">04</div>
+          <div>
+            <p class="mono sig">Structure</p>
+            <h3 class="h3">Organise everything into one shape.</h3>
+            <p class="mute">
+              Clean text and image regions merge into chunks with a title, a
+              place in the hierarchy, a link from the figure to the paragraph
+              that cites it, and metadata the agent can filter on.
+            </p>
+            <dl class="pipe-io mono">
+              <div>
+                <dt class="mute">in</dt>
+                <dd>text + regions</dd>
+              </div>
+              <div>
+                <dt class="mute">out</dt>
+                <dd>structured multimodal chunks</dd>
+              </div>
+              <div>
+                <dt class="mute">uses</dt>
+                <dd>
+                  semantic chunking · cross-references · schema &amp; metadata
+                </dd>
+              </div>
+            </dl>
+          </div>
+          <figure class="pipe-ex mono">
+            <figcaption class="mute">p.42 at stage 04</figcaption>
+            <div class="ex-a">
+              <span class="ex-l">before</span><code>loose text blocks</code
+              ><code>a separate image crop</code
+              ><code>no link between them</code>
+            </div>
+            <div class="ex-b">
+              <span class="ex-l">after</span
+              ><code>chunk §3.4#2 · kind: text</code
+              ><code> cites → fig-3.2</code
+              ><code> topic: projectile · ch 3</code>
+            </div>
+          </figure>
+        </li>
+        <li id="stage-05" class="pipe-step rv">
+          <div class="pipe-n" aria-hidden="true">05</div>
+          <div>
+            <p class="mono sig">Embed</p>
+            <h3 class="h3">Turn chunks into vectors.</h3>
+            <p class="mute">
+              Each chunk, and each figure description, is encoded as an
+              embedding — a vector of its meaning — and stored with its metadata
+              in an index built for semantic search.
+            </p>
+            <dl class="pipe-io mono">
+              <div>
+                <dt class="mute">in</dt>
+                <dd>structured chunks</dd>
+              </div>
+              <div>
+                <dt class="mute">out</dt>
+                <dd>vector index</dd>
+              </div>
+              <div>
+                <dt class="mute">uses</dt>
+                <dd>
+                  text &amp; image embeddings · metadata filters · re-index on
+                  change
+                </dd>
+              </div>
+            </dl>
+          </div>
+          <figure class="pipe-ex mono">
+            <figcaption class="mute">p.42 at stage 05</figcaption>
+            <div class="ex-a">
+              <span class="ex-l">before</span><code>§3.4#2 (text)</code
+              ><code>fig-3.2 (description)</code>
+            </div>
+            <div class="ex-b">
+              <span class="ex-l">after</span><code>[0.12, −0.48, 0.07, …]</code
+              ><code>[0.09, −0.51, 0.11, …]</code
+              ><code>+ metadata · src p.42</code>
+            </div>
+          </figure>
+        </li>
+        <li id="stage-06" class="pipe-step rv">
+          <div class="pipe-n" aria-hidden="true">06</div>
+          <div>
+            <p class="mono sig">Connect the agent</p>
+            <h3 class="h3">Give the agent context as a tool.</h3>
+            <p class="mute">
+              Retrieval is wired in as a tool. The agent decides when to search,
+              rewrites the question into a better query and chooses filters,
+              combining what it finds with its own plan and memory.
+            </p>
+            <dl class="pipe-io mono">
+              <div>
+                <dt class="mute">in</dt>
+                <dd>user goal + index</dd>
+              </div>
+              <div>
+                <dt class="mute">out</dt>
+                <dd>retrieval calls</dd>
+              </div>
+              <div>
+                <dt class="mute">uses</dt>
+                <dd>retrieval as a tool · query rewriting · agent memory</dd>
+              </div>
+            </dl>
+          </div>
+          <figure class="pipe-ex mono">
+            <figcaption class="mute">p.42 at stage 06</figcaption>
+            <div class="ex-a">
+              <span class="ex-l">before</span
+              ><code>“why is it 0 at the top??”</code>
+            </div>
+            <div class="ex-b">
+              <span class="ex-l">after</span
+              ><code>search(“vertical velocity</code
+              ><code> at apex of projectile”,</code><code> filter: ch 3)</code>
+            </div>
+          </figure>
+        </li>
+        <li id="stage-07" class="pipe-step rv">
+          <div class="pipe-n" aria-hidden="true">07</div>
+          <div>
+            <p class="mono sig">Retrieve &amp; respond</p>
+            <h3 class="h3">Answer with the right context.</h3>
+            <p class="mute">
+              Matching chunks are retrieved and re-ranked, packed into the
+              prompt with their sources, and the model answers from them —
+              pointing at the page, figure or line it used.
+            </p>
+            <dl class="pipe-io mono">
+              <div>
+                <dt class="mute">in</dt>
+                <dd>question</dd>
+              </div>
+              <div>
+                <dt class="mute">out</dt>
+                <dd>grounded, cited answer</dd>
+              </div>
+              <div>
+                <dt class="mute">uses</dt>
+                <dd>semantic search · re-ranking · citations</dd>
+              </div>
+            </dl>
+          </div>
+          <figure class="pipe-ex mono">
+            <figcaption class="mute">p.42 at stage 07</figcaption>
+            <div class="ex-a">
+              <span class="ex-l">before</span
+              ><code>top hits: §3.4#2 · fig-3.2</code
+              ><code>dropped: ch 5 (off-topic)</code>
+            </div>
+            <div class="ex-b">
+              <span class="ex-l">after</span
+              ><code>“At the apex the ball stops</code
+              ><code> rising before it falls, so</code
+              ><code> v_y = 0.” — p.42, Fig. 3.2</code>
+            </div>
+          </figure>
+        </li>
+      </ol>
+      <div class="case-meta rv" style="margin-top: 72px">
+        <div>
+          <p class="mono mute">Why structure first</p>
+          <p>
+            Clean, labelled chunks keep retrieval precise and stop noise,
+            boilerplate and broken layouts from leaking into prompts.
+          </p>
+        </div>
+        <div>
+          <p class="mono mute">Why images matter</p>
+          <p>
+            Diagrams, tables and handwriting carry meaning text extraction
+            drops. Cropping and describing regions makes that meaning
+            searchable.
+          </p>
+        </div>
+        <div>
+          <p class="mono mute">Why retrieval</p>
+          <p>
+            The agent gets only the context a question needs, with sources it
+            can cite — better answers, fewer guesses.
+          </p>
+        </div>
+      </div>
+      <p class="mono mute fine" style="margin-top: 40px">
+        Explanatory workflow from my work — not a live tool on this site.
+        Nothing is uploaded, processed or stored here.
+      </p>
+    </div>
+  </section>
+  <article class="case dark" id="ocr">
     <div class="num" data-par=".12" aria-hidden="true">02</div>
     <div class="wrap">
       <div class="meta-row mono" style="border: 0">
-        <span class="tag">Edtech / Platform</span
-        ><span class="mute">Case 02 of 03</span>
-      </div>
-      <h3 class="h1 split" style="margin-top: 32px">
-        <span data-w=""
-          ><span class="w"><span>EdTech</span></span>
-          <span class="w"><span>Learning</span></span>
-          <span class="w"><span>Platform</span></span></span
-        >
-      </h3>
-      <p class="lede rv" style="margin-top: 28px">
-        Tools for personalised learning experiences with AI-driven content
-        recommendations.
-      </p>
-      <div class="diagram rv">
-        <svg
-          viewBox="-10 0 1020 200"
-          role="img"
-          aria-label="Diagram: learner to content map to language model to next step"
-        >
-          <rect class="n" x="10.0" y="70" width="200.0" height="56"></rect>
-          <rect class="s" x="10.0" y="70" width="6" height="56"></rect>
-          <text x="26.0" y="62">01</text>
-          <text x="26.0" y="103">LEARNER</text>
-          <path
-            class="es flow"
-            stroke-dasharray="6 8"
-            d="M210.0 98 H260.0"
-          ></path>
-          <rect class="n" x="260.0" y="70" width="200.0" height="56"></rect>
-          <rect class="s" x="260.0" y="70" width="6" height="56"></rect>
-          <text x="276.0" y="62">02</text>
-          <text x="276.0" y="103">CONTENT MAP</text>
-          <path
-            class="es flow"
-            stroke-dasharray="6 8"
-            d="M460.0 98 H510.0"
-          ></path>
-          <rect class="n" x="510.0" y="70" width="200.0" height="56"></rect>
-          <rect class="s" x="510.0" y="70" width="6" height="56"></rect>
-          <text x="526.0" y="62">03</text>
-          <text x="526.0" y="103">LANGUAGE MODEL</text>
-          <path
-            class="es flow"
-            stroke-dasharray="6 8"
-            d="M710.0 98 H760.0"
-          ></path>
-          <rect class="n" x="760.0" y="70" width="200.0" height="56"></rect>
-          <rect class="s" x="760.0" y="70" width="6" height="56"></rect>
-          <text x="776.0" y="62">04</text>
-          <text x="776.0" y="103">NEXT STEP</text>
-          <path class="e" d="M860.0 126 V170 H110.0 V126"></path>
-          <text x="300.0" y="190">↺ LEARNER MOVES ON — MAP UPDATES</text>
-          <text x="10" y="20" class="mute">FIG.02 — LEARNING LOOP</text>
-        </svg>
-      </div>
-      <div class="case-meta rv">
-        <div>
-          <p class="mono mute">Problem space</p>
-          <p>
-            Learners move at different speeds and need material that meets them
-            where they are.
-          </p>
-        </div>
-        <div>
-          <p class="mono mute">Approach</p>
-          <p>
-            Use language models to organise content and suggest what to study
-            next.
-          </p>
-        </div>
-        <div>
-          <p class="mono mute">Focus areas</p>
-          <p>Learner experience, content structure and sustainable growth.</p>
-        </div>
-      </div>
-    </div>
-  </article>
-  <article class="case dark" id="ocr">
-    <div class="num" data-par=".12" aria-hidden="true">03</div>
-    <div class="wrap">
-      <div class="meta-row mono" style="border: 0">
         <span class="tag">OCR / Work area</span
-        ><span class="mute">Case 03 of 03</span>
+        ><span class="mute">Case 02 of 04</span>
       </div>
       <h3 class="h1 split" style="margin-top: 32px">
         <span data-w=""
@@ -280,7 +587,7 @@
           <rect class="s" x="810.0" y="70" width="6" height="56"></rect>
           <text x="826.0" y="62">05</text>
           <text x="826.0" y="103">DATA</text>
-          <text x="10" y="20" class="mute">FIG.03 — DOCUMENT → DATA</text>
+          <text x="10" y="20" class="mute">FIG.02 — DOCUMENT → DATA</text>
         </svg>
       </div>
       <div class="case-meta rv">
@@ -301,6 +608,170 @@
             Multilingual text, document layout and turning output into usable
             data.
           </p>
+        </div>
+      </div>
+    </div>
+  </article>
+  <article class="case" id="agents">
+    <div class="num" data-par=".12" aria-hidden="true">03</div>
+    <div class="wrap">
+      <div class="meta-row mono" style="border: 0">
+        <span class="tag">Agents / Concept</span
+        ><span class="mute">Case 03 of 04</span>
+      </div>
+      <h3 class="h1 split" style="margin-top: 32px">
+        <span data-w=""
+          ><span class="w"><span>Agent</span></span>
+          <span class="w"><span>Research</span></span>
+          <span class="w"><span>Assistant</span></span></span
+        >
+      </h3>
+      <p class="lede rv" style="margin-top: 28px">
+        A research assistant concept powered by LLM agents, designed for deeper,
+        structured exploration.
+      </p>
+      <div class="diagram rv">
+        <svg
+          viewBox="-10 0 1020 200"
+          role="img"
+          aria-label="Diagram: plan to gather to read to summarise"
+        >
+          <rect class="n" x="10.0" y="70" width="200.0" height="56"></rect>
+          <rect class="s" x="10.0" y="70" width="6" height="56"></rect>
+          <text x="26.0" y="62">01</text>
+          <text x="26.0" y="103">PLAN</text>
+          <path
+            class="es flow"
+            stroke-dasharray="6 8"
+            d="M210.0 98 H260.0"
+          ></path>
+          <rect class="n" x="260.0" y="70" width="200.0" height="56"></rect>
+          <rect class="s" x="260.0" y="70" width="6" height="56"></rect>
+          <text x="276.0" y="62">02</text>
+          <text x="276.0" y="103">GATHER</text>
+          <path
+            class="es flow"
+            stroke-dasharray="6 8"
+            d="M460.0 98 H510.0"
+          ></path>
+          <rect class="n" x="510.0" y="70" width="200.0" height="56"></rect>
+          <rect class="s" x="510.0" y="70" width="6" height="56"></rect>
+          <text x="526.0" y="62">03</text>
+          <text x="526.0" y="103">READ</text>
+          <path
+            class="es flow"
+            stroke-dasharray="6 8"
+            d="M710.0 98 H760.0"
+          ></path>
+          <rect class="n" x="760.0" y="70" width="200.0" height="56"></rect>
+          <rect class="s" x="760.0" y="70" width="6" height="56"></rect>
+          <text x="776.0" y="62">04</text>
+          <text x="776.0" y="103">SUMMARISE</text>
+          <path class="e" d="M860.0 126 V170 H110.0 V126"></path>
+          <text x="300.0" y="190">↺ HUMAN REVIEW — EVERY STEP INSPECTABLE</text>
+          <text x="10" y="20" class="mute">FIG.03 — AGENT PATHWAY</text>
+        </svg>
+      </div>
+      <div class="case-meta rv">
+        <div>
+          <p class="mono mute">Problem space</p>
+          <p>
+            Research questions usually need many sources, steps and checks —
+            more than a single prompt can hold.
+          </p>
+        </div>
+        <div>
+          <p class="mono mute">Approach</p>
+          <p>
+            Break the task into agent steps — plan, gather, read, summarise —
+            keeping each step inspectable.
+          </p>
+        </div>
+        <div>
+          <p class="mono mute">Focus areas</p>
+          <p>Tool use, structured outputs and keeping a human in the loop.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+  <article class="case dark" id="edtech">
+    <div class="num" data-par=".12" aria-hidden="true">04</div>
+    <div class="wrap">
+      <div class="meta-row mono" style="border: 0">
+        <span class="tag">Edtech / Platform</span
+        ><span class="mute">Case 04 of 04</span>
+      </div>
+      <h3 class="h1 split" style="margin-top: 32px">
+        <span data-w=""
+          ><span class="w"><span>EdTech</span></span>
+          <span class="w"><span>Learning</span></span>
+          <span class="w"><span>Platform</span></span></span
+        >
+      </h3>
+      <p class="lede rv" style="margin-top: 28px">
+        Tools for personalised learning experiences with AI-driven content
+        recommendations.
+      </p>
+      <div class="diagram rv">
+        <svg
+          viewBox="-10 0 1020 200"
+          role="img"
+          aria-label="Diagram: learner to content map to language model to next step"
+        >
+          <rect class="n" x="10.0" y="70" width="200.0" height="56"></rect>
+          <rect class="s" x="10.0" y="70" width="6" height="56"></rect>
+          <text x="26.0" y="62">01</text>
+          <text x="26.0" y="103">LEARNER</text>
+          <path
+            class="es flow"
+            stroke-dasharray="6 8"
+            d="M210.0 98 H260.0"
+          ></path>
+          <rect class="n" x="260.0" y="70" width="200.0" height="56"></rect>
+          <rect class="s" x="260.0" y="70" width="6" height="56"></rect>
+          <text x="276.0" y="62">02</text>
+          <text x="276.0" y="103">CONTENT MAP</text>
+          <path
+            class="es flow"
+            stroke-dasharray="6 8"
+            d="M460.0 98 H510.0"
+          ></path>
+          <rect class="n" x="510.0" y="70" width="200.0" height="56"></rect>
+          <rect class="s" x="510.0" y="70" width="6" height="56"></rect>
+          <text x="526.0" y="62">03</text>
+          <text x="526.0" y="103">LANGUAGE MODEL</text>
+          <path
+            class="es flow"
+            stroke-dasharray="6 8"
+            d="M710.0 98 H760.0"
+          ></path>
+          <rect class="n" x="760.0" y="70" width="200.0" height="56"></rect>
+          <rect class="s" x="760.0" y="70" width="6" height="56"></rect>
+          <text x="776.0" y="62">04</text>
+          <text x="776.0" y="103">NEXT STEP</text>
+          <path class="e" d="M860.0 126 V170 H110.0 V126"></path>
+          <text x="300.0" y="190">↺ LEARNER MOVES ON — MAP UPDATES</text>
+          <text x="10" y="20" class="mute">FIG.04 — LEARNING LOOP</text>
+        </svg>
+      </div>
+      <div class="case-meta rv">
+        <div>
+          <p class="mono mute">Problem space</p>
+          <p>
+            Learners move at different speeds and need material that meets them
+            where they are.
+          </p>
+        </div>
+        <div>
+          <p class="mono mute">Approach</p>
+          <p>
+            Use language models to organise content and suggest what to study
+            next.
+          </p>
+        </div>
+        <div>
+          <p class="mono mute">Focus areas</p>
+          <p>Learner experience, content structure and sustainable growth.</p>
         </div>
       </div>
     </div>
