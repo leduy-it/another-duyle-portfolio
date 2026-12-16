@@ -45,3 +45,22 @@ The remaining layout mostly comes from opening the active parsing description.
 Both versions stayed near a 16.7ms p95 frame interval on this machine; neither
 showed frames above 50ms in these samples. These results show reduced work,
 not a claim that every physical device or browser now runs at 60fps.
+
+## Story pacing (December 2026)
+
+After the two pinned scenes the page used to fade whole blocks in at once.
+Three small additions give the rest of the story an order, all on the existing
+frame scheduler and cached geometry, animating only opacity and transform:
+
+- Groups (threads, timeline rows, project and writing lists, notes, skills)
+  reveal their children one after another.
+- The intro statement brightens word by word as it is scrolled through.
+- Home names the chapter on screen: a rail on wide screens, a small
+  "04 / 09 · Intro" chip on phones (hidden inside the pinned scenes, which
+  have their own step counter). On Experience the timeline markers fill as
+  the line reaches them.
+
+With reduced motion everything is shown at once and nothing transitions.
+`src/client/transition.js` is a classic head script that handles the promises
+of a skipped cross-document view transition, which Chrome otherwise reports
+as an uncaught error on every navigation.

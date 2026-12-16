@@ -45,6 +45,163 @@ function reveals(reduced) {
   return () => observer.disconnect();
 }
 
+/** Groups reveal their children one after another instead of all at once. */
+const SEQUENCES =
+  ".threads,.timeline,.idx,.skills,.notes,.case-meta,.card-line,.dossier dl,.reel";
+function sequences(reduced) {
+  const observer = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("in");
+        observer.unobserve(entry.target);
+      }),
+    { threshold: 0.12, rootMargin: "0px 0px -32px 0px" },
+  );
+  const groups = [...document.querySelectorAll(SEQUENCES)];
+  groups.forEach((group) => {
+    const pairs = group.matches("dl");
+    [...group.children].forEach((child, index) =>
+      child.style.setProperty(
+        "--i",
+        String(Math.min(pairs ? Math.floor(index / 2) : index, 12)),
+      ),
+    );
+    group.classList.add("seq");
+    if (reduced) group.classList.add("in");
+    else observer.observe(group);
+  });
+  return () => {
+    observer.disconnect();
+    groups.forEach((group) => group.classList.remove("seq", "in"));
+  };
+}
+
+/** The opening statement brightens word by word as it is scrolled through. */
+function readingStatements(frames, geometry, reduced, cleanup) {
+  if (reduced) return;
+  const statements = [...document.querySelectorAll(".statement")].map((el) => {
+    if (!el.dataset.read) {
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      const texts = [];
+      while (walker.nextNode()) texts.push(walker.currentNode);
+      let index = 0;
+      texts.forEach((node) => {
+        const fragment = document.createDocumentFragment();
+        node.textContent.split(/(\s+)/).forEach((word) => {
+          if (!word.trim())
+            return fragment.append(document.createTextNode(word));
+          const span = document.createElement("span");
+          span.className = "sw";
+          span.style.setProperty("--i", String(index++));
+          span.textContent = word;
+          fragment.append(span);
+        });
+        node.replaceWith(fragment);
+      });
+      el.dataset.read = String(index);
+    }
+    el.style.setProperty("--n", el.dataset.read);
+    el.classList.add("reading");
+    return { el, box: geometry.track(el), last: "" };
+  });
+  if (!statements.length) return;
+  cleanup.push(
+    frames.add(() => {
+      const y = scrollY,
+        height = innerHeight;
+      for (const item of statements) {
+        const { el, box } = item;
+        if (box.top === undefined) continue;
+        // Starts as the block enters the lower third, done before it leaves the middle.
+        const progress = clamp(
+          (y + height * 0.86 - box.top) / (height * 0.3 + box.height),
+        ).toFixed(3);
+        if (progress === item.last) continue;
+        item.last = progress;
+        el.style.setProperty("--p", progress);
+      }
+      return false;
+    }),
+    () =>
+      statements.forEach(({ el }) => {
+        el.classList.remove("reading");
+        el.style.removeProperty("--p");
+      }),
+  );
+}
+
+/** Home only: which chapter of the page is on screen, and how many there are. */
+function chapters(frames, geometry, reduced, cleanup) {
+  const sections = [...document.querySelectorAll("main > [data-chapter]")];
+  if (sections.length < 3) return;
+  const rail = document.createElement("nav");
+  rail.className = "chapter-rail mono";
+  rail.setAttribute("aria-label", "On this page");
+  const chip = document.createElement("p");
+  chip.className = "chapter-chip mono";
+  chip.setAttribute("aria-hidden", "true");
+  const total = String(sections.length).padStart(2, "0");
+  const items = sections.map((section, index) => {
+    const link = document.createElement("a");
+    link.href = `#${section.id}`;
+    const number = document.createElement("b");
+    number.textContent = String(index + 1).padStart(2, "0");
+    const label = document.createElement("span");
+    label.textContent = section.dataset.chapter;
+    link.append(label, number);
+    rail.append(link);
+    return { link, box: geometry.track(section) };
+  });
+  const footer = document.querySelector(".foot"),
+    footerBox = geometry.track(footer);
+  document.body.append(rail, chip);
+  let current = -2,
+    timer = 0;
+  cleanup.push(
+    () => clearTimeout(timer),
+    frames.add(() => {
+      const line = scrollY + innerHeight * 0.45;
+      let index = -1;
+      items.forEach(({ box }, n) => {
+        if (box.top !== undefined && box.top <= line) index = n;
+      });
+      if (
+        footerBox?.top !== undefined &&
+        footerBox.top < scrollY + innerHeight * 0.6
+      )
+        index = -1;
+      if (index === current) return false;
+      current = index;
+      items.forEach(({ link }, n) => {
+        link.classList.toggle("past", n < index);
+        if (n === index) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      });
+      rail.classList.toggle("on", index >= 0);
+      rail.classList.toggle(
+        "on-dark",
+        index >= 0 && sections[index].matches(".dark,.story,.f1"),
+      );
+      // Announces the chapter, then steps aside so it never sits on the copy.
+      // Pinned scenes carry their own step counter, so it stays out of them.
+      const pinned = index >= 0 && sections[index].matches(".story,.f1");
+      clearTimeout(timer);
+      const show = index > 0 && !pinned;
+      chip.classList.toggle("on", show);
+      if (show) {
+        chip.textContent = `${String(index + 1).padStart(2, "0")} / ${total} · ${sections[index].dataset.chapter}`;
+        timer = setTimeout(() => chip.classList.remove("on"), 2400);
+      }
+      return false;
+    }),
+    () => {
+      rail.remove();
+      chip.remove();
+    },
+  );
+}
+
 function terrain(canvas, frames, reduced, cleanup) {
   const context = canvas.getContext("2d", { alpha: true });
   if (!context) return;
@@ -644,12 +801,15 @@ export function initMotion(reduced) {
       () => frames.destroy(),
       () => geometry.destroy(),
       reveals(reduced),
+      sequences(reduced),
     ];
   document.documentElement.classList.toggle("reduce-motion", reduced);
   document.documentElement.classList.add("motion-ready");
   document
     .querySelectorAll("canvas.terrain")
     .forEach((canvas) => terrain(canvas, frames, reduced, cleanup));
+  readingStatements(frames, geometry, reduced, cleanup);
+  chapters(frames, geometry, reduced, cleanup);
   const study = document.querySelector(".story");
   if (study) story(study, frames, geometry, reduced, cleanup);
   const parse = document.querySelector(".f1");
@@ -665,6 +825,10 @@ export function initMotion(reduced) {
   const axis = document.querySelector(".axis"),
     axisBox = geometry.track(axis),
     fill = axis?.querySelector(".fill");
+  const entries = [...(axis?.querySelectorAll(".entry") || [])].map((el) => ({
+    el,
+    box: geometry.track(el),
+  }));
   const reading = document.querySelector(".reading-progress i"),
     back = document.querySelector(".back-top");
   const pipeSteps = [...document.querySelectorAll(".pipe-step")].map((el) => ({
@@ -698,6 +862,11 @@ export function initMotion(reduced) {
         rail.style.transform = `scaleY(${reduced ? 1 : clamp((height * 0.55 - listBox.top + y) / listBox.height)})`;
       if (fill)
         fill.style.transform = `scaleY(${reduced ? 1 : clamp((height * 0.6 - axisBox.top + y) / axisBox.height)})`;
+      for (const { el, box } of entries)
+        el.classList.toggle(
+          "reached",
+          reduced || height * 0.6 + y > box.top + 16,
+        );
       let current = null;
       for (const { el, box } of pipeSteps) {
         const active = box.top - y < height * 0.65;
