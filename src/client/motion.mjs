@@ -156,8 +156,10 @@ function chapters(frames, geometry, reduced, cleanup) {
   const footer = document.querySelector(".foot"),
     footerBox = geometry.track(footer);
   document.body.append(rail, chip);
-  let current = -2;
+  let current = -2,
+    timer = 0;
   cleanup.push(
+    () => clearTimeout(timer),
     frames.add(() => {
       const line = scrollY + innerHeight * 0.45;
       let index = -1;
@@ -178,14 +180,19 @@ function chapters(frames, geometry, reduced, cleanup) {
       });
       rail.classList.toggle("on", index >= 0);
       rail.classList.toggle(
-        "dark",
+        "on-dark",
         index >= 0 && sections[index].matches(".dark,.story,.f1"),
       );
-      // Pinned scenes carry their own step counter, so the chip stays out of them.
+      // Announces the chapter, then steps aside so it never sits on the copy.
+      // Pinned scenes carry their own step counter, so it stays out of them.
       const pinned = index >= 0 && sections[index].matches(".story,.f1");
-      chip.classList.toggle("on", index > 0 && (reduced || !pinned));
-      if (index >= 0)
+      clearTimeout(timer);
+      const show = index > 0 && !pinned;
+      chip.classList.toggle("on", show);
+      if (show) {
         chip.textContent = `${String(index + 1).padStart(2, "0")} / ${total} · ${sections[index].dataset.chapter}`;
+        timer = setTimeout(() => chip.classList.remove("on"), 2400);
+      }
       return false;
     }),
     () => {
