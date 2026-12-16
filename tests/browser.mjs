@@ -80,6 +80,16 @@ try {
     ),
   );
   await photo("desktop-home");
+  assert.equal(
+    await page.locator(".chapter-rail a").count(),
+    9,
+    "Home lists its nine chapters",
+  );
+  assert.ok(
+    (await page.locator(".statement.reading .sw").count()) > 10,
+    "The intro statement is split for scroll reading",
+  );
+  assert.ok((await page.locator(".seq").count()) >= 3);
   for (const [index, p] of [0.15, 0.42, 0.67, 0.92].entries()) {
     await scene("#story", p);
     await page.waitForFunction((index) => {
